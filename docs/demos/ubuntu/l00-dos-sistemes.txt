@@ -1,0 +1,23 @@
+# Dos sistemes LTS, dues versions de Bash
+alumne@ubuntu:~/lab$ . /etc/os-release; echo "$PRETTY_NAME"
+Ubuntu 26.04.1 LTS
+alumne@ubuntu:~/lab$ echo "$BASH_VERSION"
+5.3.9(1)-release
+
+# Qui hi ha darrere de «sh»? No és el mateix a tot arreu
+alumne@ubuntu:~/lab$ readlink -f /bin/sh
+/usr/bin/dash
+alumne@ubuntu:~/lab$ sh -c '[[ abc == a* ]] && echo "funciona"'
+sh: 1: [[: not found
+alumne@ubuntu:~/lab$ bash -c '[[ abc == a* ]] && echo "funciona"'
+funciona
+
+# I les ordres bàsiques? A Ubuntu ja són en Rust (uutils); a AlmaLinux, GNU
+alumne@ubuntu:~/lab$ ls --version | head -n 1
+ls (uutils coreutils) 0.10.0
+alumne@ubuntu:~/lab$ cp --version | head -n 1
+cp (GNU coreutils) 9.7
+
+# ${ ordre; } és nou de Bash 5.3: no el facis servir si el guió ha d'anar als dos
+alumne@ubuntu:~/lab$ bash -c 'echo "avui és ${ date +%A; }"'
+avui és Saturday

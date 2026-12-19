@@ -1,0 +1,24 @@
+# Dos sistemes LTS, dues versions de Bash
+$ . /etc/os-release; echo "$PRETTY_NAME"
+$ echo "$BASH_VERSION"
+?ubuntu: 5.3
+?almalinux: 5.2
+# Qui hi ha darrere de «sh»? No és el mateix a tot arreu
+$ readlink -f /bin/sh
+?ubuntu: dash
+?almalinux: bash
+$ sh -c '[[ abc == a* ]] && echo "funciona"'
+?ubuntu: not found
+?almalinux: funciona
+$ bash -c '[[ abc == a* ]] && echo "funciona"'
+? funciona
+# I les ordres bàsiques? A Ubuntu ja són en Rust (uutils); a AlmaLinux, GNU
+$ ls --version | head -n 1
+?ubuntu: uutils
+?almalinux: GNU coreutils
+$ cp --version | head -n 1
+? GNU coreutils
+# ${ ordre; } és nou de Bash 5.3: no el facis servir si el guió ha d'anar als dos
+$ bash -c 'echo "avui és ${ date +%A; }"'
+?almalinux: bad substitution
+?ubuntu: avui és

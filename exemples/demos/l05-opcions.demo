@@ -1,0 +1,35 @@
+# Un guió amb opcions, com les ordres de debò
+$ cat > ocupacio.sh <<'FI'
+> #!/bin/bash
+> us() { echo "Ús: ${0##*/} [-v] [-l LLINDAR] CARPETA"; }
+> llindar=80 verbos=0
+> while getopts ':vl:h' opcio; do
+>   case $opcio in
+>     v) verbos=1 ;;
+>     l) llindar=$OPTARG ;;
+>     h) us; exit 0 ;;
+>     :) echo "Falta el valor de -$OPTARG" >&2; us >&2; exit 2 ;;
+>     *) echo "Opció desconeguda: -$OPTARG" >&2; us >&2; exit 2 ;;
+>   esac
+> done
+> shift $((OPTIND - 1))
+> [[ $llindar =~ ^[0-9]{1,3}$ ]] || { echo "Llindar no vàlid" >&2; exit 2; }
+> carpeta=${1:?$(us)}
+> ocupat=$(df --output=pcent -- "$carpeta" | tr -dc '0-9')
+> if ((verbos)); then echo "Llindar: $llindar %"; fi
+> echo "$carpeta: $ocupat %"
+> ((ocupat < llindar))
+> FI
+$ chmod 750 ocupacio.sh; ./ocupacio.sh -h
+? Ús: ocupacio.sh
+$ ./ocupacio.sh -v -l 100 /; echo "codi: $?"
+? Llindar: 100 %
+? codi: 0
+$ ./ocupacio.sh -l; echo "codi: $?"
+? Falta el valor de -l
+? codi: 2
+# I si l'opció porta codi amagat? La validació l'atura
+$ ./ocupacio.sh -l 'x[$(touch PIRATA)]' /; echo "codi: $?"
+? Llindar no vàlid
+$ ls
+? ocupacio.sh

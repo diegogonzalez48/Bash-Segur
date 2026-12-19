@@ -1,0 +1,39 @@
+# Per defecte, Bash continua encara que una ordre falli
+alumne@ubuntu:~/lab$ cat > neteja.sh <<'FI'
+> #!/bin/bash
+> cd /dades/temporals
+> echo "Ara esborraria tot el que hi ha a: $PWD"
+> FI
+alumne@ubuntu:~/lab$ bash neteja.sh
+neteja.sh: line 2: cd: /dades/temporals: No such file or directory
+Ara esborraria tot el que hi ha a: /tmp/tmp.1SG0saIbWb/l07-errors
+
+# El cd ha fallat i el guió esborraria la carpeta equivocada!
+alumne@ubuntu:~/lab$ sed -i '2i set -euo pipefail' neteja.sh; cat neteja.sh
+#!/bin/bash
+set -euo pipefail
+cd /dades/temporals
+echo "Ara esborraria tot el que hi ha a: $PWD"
+alumne@ubuntu:~/lab$ bash neteja.sh; echo "codi: $?"
+neteja.sh: line 3: cd: /dades/temporals: No such file or directory
+codi: 1
+
+# pipefail: sense, una canonada amaga l'error de la primera ordre
+alumne@ubuntu:~/lab$ bash -c 'cat /no/existeix 2>/dev/null | sort; echo "codi: $?"'
+codi: 0
+alumne@ubuntu:~/lab$ bash -c 'set -o pipefail; cat /no/existeix 2>/dev/null | sort; echo "codi: $?"'
+codi: 1
+
+# trap: netejar sempre, també quan falla
+alumne@ubuntu:~/lab$ cat > ambtrap.sh <<'FI'
+> #!/bin/bash
+> set -Eeuo pipefail
+> trap 'echo "ERROR a la línia $LINENO: $BASH_COMMAND" >&2' ERR
+> tmp=$(mktemp -d); trap 'rm -rf -- "$tmp"; echo "temporal esborrat"' EXIT
+> cp /no/existeix "$tmp/"
+> echo "aquí no hi arriba"
+> FI
+alumne@ubuntu:~/lab$ bash ambtrap.sh
+cp: cannot stat '/no/existeix': No such file or directory
+ERROR a la línia 5: cp /no/existeix "$tmp/"
+temporal esborrat

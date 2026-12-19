@@ -1,0 +1,17 @@
+# Abans d'executar res baixat d'internet: comprovar-ne la integritat
+$ printf '#!/bin/bash\necho "instal·lant..."\n' > instala.sh
+$ sha256sum instala.sh > SHA256SUMS; cut -c1-20 SHA256SUMS
+$ sha256sum -c SHA256SUMS
+? instala.sh: OK
+# Algú canvia una sola línia pel camí
+$ echo 'echo "PIRATA"' >> instala.sh
+$ sha256sum -c SHA256SUMS && bash instala.sh
+? FAILED
+# Gràcies al «&&», el guió alterat no s'ha executat
+# bash -n: comprova la sintaxi sense executar res
+$ printf 'if true; then\n  echo "falta el fi"\n' > trencat.sh; bash -n trencat.sh
+? syntax error
+# Una prova mínima: entrada coneguda, resultat esperat
+$ suma() { echo $(($1 + $2)); }
+$ [[ $(suma 2 3) == 5 ]] && echo "ok: suma"
+? ok: suma

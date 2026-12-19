@@ -1,0 +1,96 @@
+site_name: Bash segur
+site_description: Aprèn Bash pas a pas, amb demos i seguretat des del primer guió (Ubuntu 26.04 LTS i AlmaLinux 10)
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/Bash-Segur/
+repo_url: https://github.com/diegogonzalez48/Bash-Segur
+repo_name: Bash-Segur
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - "1 · Primeres passes":
+      - "L0 · Què és Bash?": l00-que-es.md
+      - "L1 · El primer guió": l01-primer-guio.md
+      - "L2 · Variables i cometes": l02-cometes.md
+      - "L3 · Condicions i codis": l03-condicions.md
+      - "L4 · Bucles, fitxers i arrays": l04-fitxers.md
+      - "L5 · Funcions i opcions": l05-opcions.md
+  - "2 · Guions que aguanten":
+      - "L6 · Textos i registres": l06-registres.md
+      - "L7 · Errors que no s'amaguen": l07-errors.md
+  - "3 · Ciberseguretat":
+      - "L8 · Injecció i entrades hostils": l08-injeccio.md
+      - "L9 · Temporals, permisos i curses": l09-temporals.md
+      - "L10 · Secrets": l10-secrets.md
+      - "L11 · Privilegis i entorn": l11-privilegis.md
+      - "L12 · Qualitat i confiança": l12-confianca.md
+  - "4 · Laboratoris":
+      - "Lab 1 · Auditor de sistemes": labs/lab1-auditor.md
+      - "Lab 2 · Detectar força bruta": labs/lab2-deteccio.md
+      - "Lab 3 · Còpia de seguretat segura": labs/lab3-copia.md
+      - "Lab 4 · Porpra: trencar i arreglar": labs/lab4-porpra.md
+  - Annexos:
+      - "A · Plantilla segura": annexos/plantilla.md
+      - "B · Full de referència": annexos/xuleta.md
+      - "C · Resolució de problemes": annexos/problemes.md
+      - "D · Les demos a classe": annexos/demos.md
+      - "E · Ús als mòduls": annexos/moduls.md
+  - Bibliografia oficial: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Inclou els fitxers de exemples/ i de docs/demos/ dins les pàgines: el que es llegeix és el que s'ha executat.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+# Reproductor de demos allotjat al mateix web: cap petició a tercers.
+extra_css:
+  - assets/asciinema/asciinema-player.css
+  - assets/demos.css
+extra_javascript:
+  - assets/asciinema/asciinema-player.min.js
+  - assets/demos.js

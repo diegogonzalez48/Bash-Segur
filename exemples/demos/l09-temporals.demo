@@ -1,0 +1,23 @@
+# Un guió que escriu sempre al mateix fitxer temporal
+$ mkdir compartit; echo "dades importants" > nomina.txt
+$ cat > informe.sh <<'FI'
+> #!/bin/bash
+> echo "informe del dia" > compartit/informe.tmp
+> FI
+# L'atacant endevina el nom i hi deixa un enllaç cap a un fitxer de la víctima
+$ ln -s ../nomina.txt compartit/informe.tmp
+$ bash informe.sh; cat nomina.txt
+? informe del dia
+# La víctima ha destruït el seu propi fitxer. Amb noclobber (set -C) no hauria passat
+$ echo "dades importants" > nomina.txt
+$ bash -C informe.sh; cat nomina.txt
+? cannot overwrite existing file
+? dades importants
+# mktemp: nom imprevisible, creat de manera segura i només per a tu (600)
+$ tmp=$(mktemp); ls -l "$tmp" | cut -c1-10; rm -- "$tmp"
+? -rw-------
+# umask: els permisos amb què neix cada fitxer
+$ (umask 022; touch obert.txt; umask 077; touch tancat.txt); ls -l *t.txt | cut -d' ' -f1,9-
+# flock: si ja s'està executant, la segona còpia no entra
+$ (flock -n 9 && sleep 1) 9> lock & sleep 0.3; flock -n lock echo "entro" || echo "ja hi ha una còpia en marxa"
+? ja hi ha una còpia en marxa

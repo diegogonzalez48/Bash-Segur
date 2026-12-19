@@ -1,0 +1,12 @@
+# /etc/systemd/system/copia-segura.timer
+[Unit]
+Description=Còpia de seguretat de /etc cada nit
+
+[Timer]
+OnCalendar=*-*-* 02:30
+RandomizedDelaySec=15m
+# Si l'equip estava apagat, la fa en engegar.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

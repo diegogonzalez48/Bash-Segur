@@ -1,0 +1,25 @@
+# Tota ordre acaba amb un codi: 0 és èxit, qualsevol altre és error
+alumne@almalinux:~/lab$ grep -q '^root:' /etc/passwd; echo "codi: $?"
+codi: 0
+alumne@almalinux:~/lab$ grep -q '^ningu:' /etc/passwd; echo "codi: $?"
+codi: 1
+
+# «if» no mira text: executa una ordre i en mira el codi
+alumne@almalinux:~/lab$ if id root >/dev/null 2>&1; then echo "root existeix"; fi
+root existeix
+
+# [ ] és antic i fràgil: amb una variable buida peta
+alumne@almalinux:~/lab$ ROL=""
+alumne@almalinux:~/lab$ [ $ROL = admin ] && echo "ets admin"
+/srv/curs/exemples/demos/demo.sh: line 63: [: =: unary operator expected
+
+# [[ ]] és de Bash i no parteix les variables
+alumne@almalinux:~/lab$ [[ $ROL == admin ]] || echo "no ets admin"
+no ets admin
+
+# Denegar per defecte: el cas «*» és el que protegeix
+alumne@almalinux:~/lab$ acces() { case $1 in admin|tecnic) echo "$1: entra" ;; *) echo "$1: DENEGAT" ;; esac; }
+alumne@almalinux:~/lab$ acces tecnic; acces convidat; acces ""
+tecnic: entra
+convidat: DENEGAT
+: DENEGAT

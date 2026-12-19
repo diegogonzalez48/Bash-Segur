@@ -1,0 +1,24 @@
+# El primer guió: escriure'l, donar-li permís i executar-lo
+$ cat > hola.sh <<'FI'
+> #!/bin/bash
+> echo "Hola, $1. Soc l'usuari $(whoami)."
+> FI
+$ ls -l hola.sh
+? -rw-r--r--
+$ ./hola.sh Marta
+? Permission denied
+# Falta el permís d'execució. 750: jo tot, el grup llegeix i executa, la resta res
+$ chmod 750 hola.sh; ls -l hola.sh
+? -rwxr-x---
+$ ./hola.sh Marta
+? Hola, Marta
+# Per què cal el «./»? Bash només busca ordres a les carpetes del PATH
+$ hola.sh Marta
+? command not found
+$ echo "$PATH"
+# I ha de ser així: amb «.» al PATH, un fitxer trampa passa per davant de l'ordre bona
+$ printf '#!/bin/bash\necho "Soc un ls FALS"\n' > ls; chmod +x ls
+$ (PATH=.:$PATH; ls)
+? Soc un ls FALS
+$ ls
+? hola.sh

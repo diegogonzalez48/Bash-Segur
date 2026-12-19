@@ -1,0 +1,18 @@
+# Recórrer fitxers amb noms difícils
+$ touch "acta 1.txt" "acta 2.txt" $'dues\nlínies.txt'
+$ for f in $(ls); do echo "fitxer: <$f>"; done
+? fitxer: <acta>
+# 3 fitxers i en surten 6! Amb un comodí, cada nom arriba sencer
+$ for f in ./*.txt; do printf 'fitxer: %q\n' "$f"; done
+? fitxer: ./acta\ 1.txt
+# Amb find: separador nul (l'únic caràcter que un nom no pot tenir)
+$ n=0; while IFS= read -r -d '' f; do n=$((n + 1)); done < <(find . -type f -print0); echo "$n fitxers"
+? 3 fitxers
+# Arrays: llistes de debò, sense partir res
+$ mapfile -d '' -t llista < <(find . -name 'acta*' -print0 | sort -z)
+$ echo "${#llista[@]} actes; la primera és: ${llista[0]}"
+? 2 actes; la primera és: ./acta 1.txt
+# Llegir un CSV línia a línia
+$ printf 'anna;vendes\njoan;direccio\n' > usuaris.csv
+$ while IFS=';' read -r usuari grup; do echo "$usuari -> $grup"; done < usuaris.csv
+? joan -> direccio

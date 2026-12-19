@@ -1,0 +1,9 @@
+site/
+.venv/
+__pycache__/
+.cache/
+
+# Mai al repositori: claus, còpies ni registres reals
+clau*
+*.tar.gz
+*.sha256

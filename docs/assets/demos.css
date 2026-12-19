@@ -1,0 +1,8 @@
+.demo { margin: 1em 0; }
+.demo-barra { display: flex; gap: .4rem; margin-bottom: .4rem; }
+.demo-barra button {
+  padding: .25rem .8rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem;
+  color: var(--md-default-fg-color); background: transparent; font-size: .7rem; cursor: pointer;
+}
+.demo-barra button[aria-pressed="true"] { color: var(--md-primary-bg-color); background: var(--md-primary-fg-color); }
+.demo-barra button:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }

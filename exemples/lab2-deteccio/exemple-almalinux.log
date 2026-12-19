@@ -1,0 +1,30 @@
+Dec 19 08:00:06 alma01 sshd-session[2031]: Accepted publickey for anna from 192.168.150.21 port 51022 ssh2: ED25519 SHA256:exempleexempleexempleexempleexempleexemple0
+Dec 19 08:00:08 alma01 sshd-session[2032]: Failed password for invalid user admin from 203.0.113.50 port 51610 ssh2
+Dec 19 08:00:13 alma01 sshd-session[2033]: Failed password for invalid user oracle from 203.0.113.50 port 49685 ssh2
+Dec 19 08:00:20 alma01 sshd-session[2034]: Failed password for root from 203.0.113.50 port 34190 ssh2
+Dec 19 08:00:26 alma01 sshd-session[2035]: Failed password for invalid user oracle from 203.0.113.50 port 31367 ssh2
+Dec 19 08:00:31 alma01 sshd-session[2036]: Failed password for invalid user postgres from 203.0.113.50 port 50427 ssh2
+Dec 19 08:00:33 alma01 sshd-session[2037]: Failed password for anna from 192.168.150.21 port 51044 ssh2
+Dec 19 08:00:35 alma01 sshd-session[2038]: Failed password for invalid user postgres from 203.0.113.50 port 44077 ssh2
+Dec 19 08:00:41 alma01 sshd-session[2039]: Failed password for invalid user postgres from 203.0.113.50 port 43406 ssh2
+Dec 19 08:00:47 alma01 sshd-session[2040]: Failed password for invalid user admin from 203.0.113.50 port 55765 ssh2
+Dec 19 08:00:54 alma01 sshd-session[2041]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 40111 ssh2
+Dec 19 08:01:01 alma01 sshd-session[2042]: Failed password for root from 203.0.113.50 port 51845 ssh2
+Dec 19 08:01:03 alma01 sshd-session[2043]: Failed password for invalid user admin from 203.0.113.50 port 34725 ssh2
+Dec 19 08:01:07 alma01 sshd-session[2044]: Failed password for invalid user admin from 203.0.113.50 port 49577 ssh2
+Dec 19 08:01:09 alma01 sshd-session[2045]: Failed password for invalid user oracle from 203.0.113.50 port 41936 ssh2
+Dec 19 08:01:10 alma01 sshd-session[2046]: Failed password for invalid user ubuntu from 203.0.113.50 port 31008 ssh2
+Dec 19 08:01:17 alma01 sshd-session[2047]: Failed password for invalid user postgres from 203.0.113.50 port 39616 ssh2
+Dec 19 08:01:22 alma01 sshd-session[2048]: Failed password for joan from 2001:db8::bad port 47809 ssh2
+Dec 19 08:01:27 alma01 sshd-session[2049]: Failed password for joan from 2001:db8::bad port 34074 ssh2
+Dec 19 08:01:33 alma01 sshd-session[2050]: Failed password for joan from 2001:db8::bad port 31436 ssh2
+Dec 19 08:01:37 alma01 sshd-session[2051]: Failed password for joan from 2001:db8::bad port 30251 ssh2
+Dec 19 08:01:43 alma01 sshd-session[2052]: Failed password for joan from 2001:db8::bad port 49665 ssh2
+Dec 19 08:01:46 alma01 sshd-session[2053]: Failed password for joan from 2001:db8::bad port 48386 ssh2
+Dec 19 08:01:53 alma01 sshd-session[2054]: Accepted password for joan from 2001:db8::bad port 41812 ssh2
+Dec 19 08:02:00 alma01 sshd-session[2055]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 40459 ssh2
+Dec 19 08:02:04 alma01 sshd-session[2056]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 51826 ssh2
+Dec 19 08:02:11 alma01 sshd-session[2057]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 44156 ssh2
+Dec 19 08:02:13 alma01 sshd-session[2058]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 52710 ssh2
+Dec 19 08:02:16 alma01 sshd-session[2059]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 31841 ssh2
+Dec 19 08:02:18 alma01 sshd-session[2060]: Connection closed by authenticating user root 198.51.100.23 port 40200 [preauth]

@@ -1,0 +1,30 @@
+# Per defecte, Bash continua encara que una ordre falli
+$ cat > neteja.sh <<'FI'
+> #!/bin/bash
+> cd /dades/temporals
+> echo "Ara esborraria tot el que hi ha a: $PWD"
+> FI
+$ bash neteja.sh
+? No such file or directory
+? Ara esborraria
+# El cd ha fallat i el guió esborraria la carpeta equivocada!
+$ sed -i '2i set -euo pipefail' neteja.sh; cat neteja.sh
+$ bash neteja.sh; echo "codi: $?"
+? codi: 1
+# pipefail: sense, una canonada amaga l'error de la primera ordre
+$ bash -c 'cat /no/existeix 2>/dev/null | sort; echo "codi: $?"'
+? codi: 0
+$ bash -c 'set -o pipefail; cat /no/existeix 2>/dev/null | sort; echo "codi: $?"'
+? codi: 1
+# trap: netejar sempre, també quan falla
+$ cat > ambtrap.sh <<'FI'
+> #!/bin/bash
+> set -Eeuo pipefail
+> trap 'echo "ERROR a la línia $LINENO: $BASH_COMMAND" >&2' ERR
+> tmp=$(mktemp -d); trap 'rm -rf -- "$tmp"; echo "temporal esborrat"' EXIT
+> cp /no/existeix "$tmp/"
+> echo "aquí no hi arriba"
+> FI
+$ bash ambtrap.sh
+? ERROR a la línia 5
+? temporal esborrat

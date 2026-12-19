@@ -1,0 +1,59 @@
+name: Prova els exemples
+
+# Executa totes les demos i els guions dels laboratoris a Ubuntu 26.04 i a AlmaLinux 10.
+# Si una actualització canvia un resultat que expliquen els apunts, falla.
+on:
+  push:
+    branches: [main]
+    paths: ["exemples/**", "proves/**", ".github/workflows/exemples.yml"]
+  pull_request:
+    paths: ["exemples/**", "proves/**", ".github/workflows/exemples.yml"]
+  schedule:
+    # El dia 1 de cada mes a les 06:47 UTC.
+    - cron: "47 6 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  proves:
+    name: ${{ matrix.imatge }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - imatge: "ubuntu:26.04"
+            installa: apt-get update -q && apt-get install -y -q util-linux
+          - imatge: "almalinux:10"
+            installa: dnf install -y -q util-linux
+    container: ${{ matrix.imatge }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Eines i un usuari normal (les demos no s'executen mai com a root)
+        run: |
+          ${{ matrix.installa }}
+          useradd -m alumne
+          cp -r exemples proves /srv/
+
+      - name: Proves i demos
+        run: runuser -u alumne -- /srv/proves/prova-tot.sh
+
+  bats:
+    name: Bats
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -q && sudo apt-get install -y -q bats
+      - run: bats proves/

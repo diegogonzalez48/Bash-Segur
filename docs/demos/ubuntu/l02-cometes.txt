@@ -1,0 +1,29 @@
+# El bug número 1 de Bash: oblidar les cometes
+alumne@ubuntu:~/lab$ touch "informe final.pdf" informe final.pdf
+alumne@ubuntu:~/lab$ ls -1
+final.pdf
+informe
+'informe final.pdf'
+alumne@ubuntu:~/lab$ F="informe final.pdf"
+alumne@ubuntu:~/lab$ rm $F
+alumne@ubuntu:~/lab$ ls -1
+'informe final.pdf'
+
+# Ha esborrat els altres DOS fitxers! Sense cometes, l'espai parteix el valor
+alumne@ubuntu:~/lab$ rm -- "$F"; ls -1
+
+# Els comodins també s'expandeixen dins d'una variable sense cometes
+alumne@ubuntu:~/lab$ touch a.txt b.txt; MISSATGE="* Avís *"
+alumne@ubuntu:~/lab$ echo $MISSATGE
+a.txt b.txt Avís a.txt b.txt
+alumne@ubuntu:~/lab$ echo "$MISSATGE"
+* Avís *
+
+# I una variable buida pot ser un desastre (fem servir echo, no rm!)
+alumne@ubuntu:~/lab$ CARPETA=""
+alumne@ubuntu:~/lab$ echo rm -rf $CARPETA/*
+rm -rf /bin /boot /dev /etc /home /lib /lib64 /media /mnt /opt /proc /root /run /sbin /srv /sys /tmp /usr /var
+
+# ${VAR:?missatge} atura el guió si la variable és buida
+alumne@ubuntu:~/lab$ (echo rm -rf "${CARPETA:?no pot ser buida}"/*)
+/srv/curs/exemples/demos/demo.sh: line 63: CARPETA: no pot ser buida

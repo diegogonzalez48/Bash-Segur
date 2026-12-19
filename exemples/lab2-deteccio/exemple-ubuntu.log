@@ -1,0 +1,30 @@
+2026-12-19T08:00:06.312601+01:00 ubu01 sshd-session[2001]: Accepted publickey for anna from 192.168.150.21 port 51022 ssh2: ED25519 SHA256:exempleexempleexempleexempleexempleexemple0
+2026-12-19T08:00:10.729939+01:00 ubu01 sshd-session[2002]: Failed password for invalid user postgres from 203.0.113.50 port 36722 ssh2
+2026-12-19T08:00:12.914039+01:00 ubu01 sshd-session[2003]: Failed password for invalid user ubuntu from 203.0.113.50 port 31859 ssh2
+2026-12-19T08:00:18.816591+01:00 ubu01 sshd-session[2004]: Failed password for invalid user oracle from 203.0.113.50 port 31367 ssh2
+2026-12-19T08:00:20.766311+01:00 ubu01 sshd-session[2005]: Failed password for invalid user ubuntu from 203.0.113.50 port 46473 ssh2
+2026-12-19T08:00:26.529015+01:00 ubu01 sshd-session[2006]: Failed password for invalid user oracle from 203.0.113.50 port 37944 ssh2
+2026-12-19T08:00:32.985148+01:00 ubu01 sshd-session[2007]: Failed password for anna from 192.168.150.21 port 51044 ssh2
+2026-12-19T08:00:38.997511+01:00 ubu01 sshd-session[2008]: Failed password for invalid user admin from 203.0.113.50 port 55765 ssh2
+2026-12-19T08:00:45.333079+01:00 ubu01 sshd-session[2009]: Failed password for root from 203.0.113.50 port 51845 ssh2
+2026-12-19T08:00:47.726479+01:00 ubu01 sshd-session[2010]: Failed password for invalid user admin from 203.0.113.50 port 34240 ssh2
+2026-12-19T08:00:51.979607+01:00 ubu01 sshd-session[2011]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 40111 ssh2
+2026-12-19T08:00:53.967895+01:00 ubu01 sshd-session[2012]: Failed password for invalid user oracle from 203.0.113.50 port 41936 ssh2
+2026-12-19T08:00:54.872817+01:00 ubu01 sshd-session[2013]: Failed password for invalid user ubuntu from 203.0.113.50 port 31008 ssh2
+2026-12-19T08:00:59.662763+01:00 ubu01 sshd-session[2014]: Failed password for invalid user test from 203.0.113.50 port 57678 ssh2
+2026-12-19T08:01:00.775689+01:00 ubu01 sshd-session[2015]: Failed password for root from 203.0.113.50 port 46695 ssh2
+2026-12-19T08:01:05.789343+01:00 ubu01 sshd-session[2016]: Failed password for root from 203.0.113.50 port 45215 ssh2
+2026-12-19T08:01:12.434690+01:00 ubu01 sshd-session[2017]: Failed password for invalid user ubuntu from 203.0.113.50 port 40276 ssh2
+2026-12-19T08:01:18.544022+01:00 ubu01 sshd-session[2018]: Failed password for joan from 2001:db8::bad port 57890 ssh2
+2026-12-19T08:01:25.826743+01:00 ubu01 sshd-session[2019]: Failed password for joan from 2001:db8::bad port 44156 ssh2
+2026-12-19T08:01:26.362713+01:00 ubu01 sshd-session[2020]: Failed password for joan from 2001:db8::bad port 36577 ssh2
+2026-12-19T08:01:31.502976+01:00 ubu01 sshd-session[2021]: Failed password for joan from 2001:db8::bad port 36467 ssh2
+2026-12-19T08:01:35.736616+01:00 ubu01 sshd-session[2022]: Failed password for joan from 2001:db8::bad port 58406 ssh2
+2026-12-19T08:01:37.161778+01:00 ubu01 sshd-session[2023]: Failed password for joan from 2001:db8::bad port 46984 ssh2
+2026-12-19T08:01:38.178528+01:00 ubu01 sshd-session[2024]: Accepted password for joan from 2001:db8::bad port 41812 ssh2
+2026-12-19T08:01:43.675306+01:00 ubu01 sshd-session[2025]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 34123 ssh2
+2026-12-19T08:01:50.146922+01:00 ubu01 sshd-session[2026]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 53399 ssh2
+2026-12-19T08:01:54.328635+01:00 ubu01 sshd-session[2027]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 31540 ssh2
+2026-12-19T08:01:59.919099+01:00 ubu01 sshd-session[2028]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 42123 ssh2
+2026-12-19T08:02:00.995845+01:00 ubu01 sshd-session[2029]: Failed password for invalid user x from 192.168.150.21 port 1 ssh2 from 198.51.100.23 port 59922 ssh2
+2026-12-19T08:02:05.442664+01:00 ubu01 sshd-session[2030]: Connection closed by authenticating user root 198.51.100.23 port 40200 [preauth]

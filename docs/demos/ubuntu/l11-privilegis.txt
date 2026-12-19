@@ -1,0 +1,31 @@
+# Un guió d'administració que confia en el PATH de qui el crida
+alumne@ubuntu:~/lab$ cat > copia.sh <<'FI'
+> #!/bin/bash
+> date '+còpia feta el %F'
+> FI
+alumne@ubuntu:~/lab$ chmod 755 copia.sh; ./copia.sh
+còpia feta el 2026-12-19
+
+# L'atacant posa el seu «date» al davant
+alumne@ubuntu:~/lab$ mkdir trampa; printf '#!/bin/bash\necho "PIRATA! Soc $(whoami)"\n' > trampa/date
+alumne@ubuntu:~/lab$ chmod +x trampa/date; PATH=$PWD/trampa:$PATH ./copia.sh
+PIRATA! Soc alumne
+
+# Primera defensa: fixar el PATH dins del guió
+alumne@ubuntu:~/lab$ sed -i '2i export PATH=/usr/sbin:/usr/bin' copia.sh; PATH=$PWD/trampa:$PATH ./copia.sh
+còpia feta el 2026-12-19
+
+# Però hi ha més portes: una funció exportada passa per davant del PATH
+alumne@ubuntu:~/lab$ (date() { echo "PIRATA per funció"; }; export -f date; ./copia.sh)
+PIRATA per funció
+
+# I BASH_ENV executa un fitxer abans de la primera línia del guió
+alumne@ubuntu:~/lab$ echo 'echo "PIRATA per BASH_ENV"' > dolent.sh; BASH_ENV=$PWD/dolent.sh ./copia.sh
+PIRATA per BASH_ENV
+còpia feta el 2026-12-19
+
+# bash -p ignora funcions i BASH_ENV heretats; env -i comença amb l'entorn buit
+alumne@ubuntu:~/lab$ sed -i '1s/$/ -p/' copia.sh; head -n 1 copia.sh
+#!/bin/bash -p
+alumne@ubuntu:~/lab$ (date() { echo PIRATA; }; export -f date; BASH_ENV=$PWD/dolent.sh ./copia.sh)
+còpia feta el 2026-12-19

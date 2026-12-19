@@ -1,0 +1,23 @@
+# Abans d'executar res baixat d'internet: comprovar-ne la integritat
+alumne@ubuntu:~/lab$ printf '#!/bin/bash\necho "instal·lant..."\n' > instala.sh
+alumne@ubuntu:~/lab$ sha256sum instala.sh > SHA256SUMS; cut -c1-20 SHA256SUMS
+0a984563681db360df82
+alumne@ubuntu:~/lab$ sha256sum -c SHA256SUMS
+instala.sh: OK
+
+# Algú canvia una sola línia pel camí
+alumne@ubuntu:~/lab$ echo 'echo "PIRATA"' >> instala.sh
+alumne@ubuntu:~/lab$ sha256sum -c SHA256SUMS && bash instala.sh
+instala.sh: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+
+# Gràcies al «&&», el guió alterat no s'ha executat
+
+# bash -n: comprova la sintaxi sense executar res
+alumne@ubuntu:~/lab$ printf 'if true; then\n  echo "falta el fi"\n' > trencat.sh; bash -n trencat.sh
+trencat.sh: line 3: syntax error: unexpected end of file from `if' command on line 1
+
+# Una prova mínima: entrada coneguda, resultat esperat
+alumne@ubuntu:~/lab$ suma() { echo $(($1 + $2)); }
+alumne@ubuntu:~/lab$ [[ $(suma 2 3) == 5 ]] && echo "ok: suma"
+ok: suma

@@ -1,0 +1,22 @@
+# El bug número 1 de Bash: oblidar les cometes
+$ touch "informe final.pdf" informe final.pdf
+$ ls -1
+$ F="informe final.pdf"
+$ rm $F
+$ ls -1
+? informe final.pdf
+# Ha esborrat els altres DOS fitxers! Sense cometes, l'espai parteix el valor
+$ rm -- "$F"; ls -1
+# Els comodins també s'expandeixen dins d'una variable sense cometes
+$ touch a.txt b.txt; MISSATGE="* Avís *"
+$ echo $MISSATGE
+? a.txt b.txt
+$ echo "$MISSATGE"
+? * Avís *
+# I una variable buida pot ser un desastre (fem servir echo, no rm!)
+$ CARPETA=""
+$ echo rm -rf $CARPETA/*
+? /etc
+# ${VAR:?missatge} atura el guió si la variable és buida
+$ (echo rm -rf "${CARPETA:?no pot ser buida}"/*)
+? no pot ser buida
