@@ -57,7 +57,7 @@ zensical serve          # http://127.0.0.1:8000
 | Ubuntu (contingut) | 26.04 LTS | 2031 (estàndard) |
 | AlmaLinux (contingut) | 10 | 2035 |
 | asciinema-player | 3.19.0, a `docs/assets/asciinema/` (Apache 2.0) | — (actualització manual: Dependabot no el veu) |
-| Zensical | 0.1.5 (beta, MIT) | — |
+| Zensical | 0.1.8 (beta, MIT) | — |
 | Python (CI) | 3.14 | 31/10/2030 |
 | Runner | `ubuntu-26.04` | 29/05/2031 |
 | Actions | fixades per SHA | Node 24: 30/04/2028 |
