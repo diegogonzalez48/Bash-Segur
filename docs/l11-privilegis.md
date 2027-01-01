@@ -44,6 +44,8 @@ export PATH=/usr/sbin:/usr/bin
 
 ## `sudo` amb el mínim permís
 
+[![L'operador només pot executar un guió de root, sense arguments i amb l'entorn net](assets/images/sudo-minim.svg){ width="800" loading=lazy }](assets/images/sudo-minim.svg)
+
 ```bash
 sudo visudo -f /etc/sudoers.d/copia
 ```
