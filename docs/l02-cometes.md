@@ -24,6 +24,8 @@
 
 ## Crear i fer servir variables
 
+[![Sense cometes, informe final.txt són dos arguments; amb cometes, un](assets/images/cometes.svg){ width="800" loading=lazy }](assets/images/cometes.svg)
+
 ```bash
 nom="Anna Puig"              # sense espais al voltant de l'=
 echo "Hola, $nom"

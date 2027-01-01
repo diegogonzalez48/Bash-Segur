@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Un fitxer o dos? Depèn de les cometes</title>
+<desc id="d">Amb la variable f igual a informe final.txt, rm $f sense cometes rep dos arguments, informe i final.txt. Amb cometes dobles rep un de sol, informe final.txt.</desc>
+<defs><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="fb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="1" y="1" width="798" height="398" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Un fitxer o dos? Depèn de les cometes</text>
+<rect x="28" y="62" width="300" height="36" rx="7" fill="#f1f5f6" stroke="#48606a" stroke-width="1.5"/>
+<text x="178" y="86" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">f=&quot;informe final.txt&quot;</text>
+<rect x="28" y="114" width="744" height="88" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="46" y="164" font-size="20" fill="#b3261e" text-anchor="start" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">rm $f</text>
+<polyline points="170,158 240,158" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="250" y="138" width="93.8" height="40" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+<text x="296.9" y="163" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">informe</text>
+<rect x="357.8" y="138" width="112.60000000000001" height="40" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+<text x="414.1" y="163" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">final.txt</text>
+<circle cx="494" cy="158" r="13" fill="#b3261e"/><path d="M489 153l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<text x="514" y="163" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">Dos arguments: no és el que volies</text>
+<rect x="28" y="216" width="744" height="88" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="46" y="266" font-size="20" fill="#00695c" text-anchor="start" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">rm &quot;$f&quot;</text>
+<polyline points="170,260 240,260" fill="none" stroke="#00695c" stroke-width="3" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="250" y="240" width="187.8" height="40" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="2"/>
+<text x="343.9" y="265" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">informe final.txt</text>
+<circle cx="494" cy="260" r="13" fill="#00695c"/><path d="M488 260l4 5l8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="514" y="265" font-size="13" fill="#00695c" text-anchor="start" font-weight="700">Un argument: el fitxer que volies</text>
+<rect x="28" y="318" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="342" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Sense cometes, Bash parteix pels espais i, a més, expandeix els comodins: un «*» es torna tots els fitxers.</text>
+<text x="44" y="364" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Posa -- davant: un fitxer que es digui «-rf» no s&#x27;ha de llegir com una opció. rm -- &quot;$f&quot;</text>
+</svg>

@@ -66,4 +66,6 @@ zensical serve          # http://127.0.0.1:8000
 - `auditoria.yml`: `pip-audit`, ShellCheck i enllaços (lychee).
 - Dependabot, cada dilluns. Cal activar les alertes i el *secret scanning* a *Settings → Advanced Security*.
 
+Els dibuixos són a `docs/assets/images/` i es generen amb `python3 eines/dibuixos/genera.py` (només biblioteca estàndard). No es retoquen a mà.
+
 Contingut: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca).
